@@ -1,6 +1,6 @@
 # City Kart — シティカート
 
-国土交通省 **PLATEAU** の 3D 都市モデルで実在の街を走るブラウザカートレース 4 作の入口ページです。
+国土交通省 **PLATEAU** の 3D 都市モデルで実在の街を走るブラウザカートレース 5 作の入口ページです。
 
 https://citykart.jp/
 
@@ -9,6 +9,7 @@ https://citykart.jp/
 | [広島グランプリ](https://hiroshima.citykart.jp/) | 1周 7.31 km × 2周 | [hiroshima-kart](https://github.com/tatsuya1970/hiroshima-kart) |
 | [福山グランプリ](https://fukuyama.citykart.jp/) | 20.7 km ワンウェイ | [fukuyama-kart](https://github.com/tatsuya1970/fukuyama-kart) |
 | [呉グランプリ](https://kure.citykart.jp/) | 12.8 km ワンウェイ | [kure-kart](https://github.com/tatsuya1970/kure-kart) |
+| [三次グランプリ](https://miyoshi.citykart.jp/) | 1周 6.0 km × 3周 | [miyoshi-kart](https://github.com/tatsuya1970/miyoshi-kart) |
 | [松江グランプリ](https://matsue.citykart.jp/) | 1周 9.6 km × 2周 | [matsue-kart](https://github.com/tatsuya1970/matsue-kart) |
 
 ## 構成

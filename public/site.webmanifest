@@ -1,7 +1,7 @@
 {
   "name": "シティカート — 実在の街を走るカートレース",
   "short_name": "シティカート",
-  "description": "PLATEAU の3D都市モデルで走る、広島・福山・松江の無料ブラウザカートレース。",
+  "description": "PLATEAU の3D都市モデルで走る、広島・福山・呉・三次・松江の無料ブラウザカートレース。",
   "lang": "ja",
   "start_url": "/",
   "scope": "/",
