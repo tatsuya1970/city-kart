@@ -8,6 +8,8 @@
 // 画は 1.15 倍に広げて上へずらし、先頭のカートが文字にかからない高さに置く。
 // 下端はチェッカーフラッグの帯。
 // 文字はブラウザに描かせるので、日本語のフォントの心配がいらない。
+// 作り直したら index.html と scripts/seo-en.html の og:image・twitter:image の ?v= を 1 つ上げる。
+// SNS は画像を URL ごとに覚えているので、URL が同じだと古い画像が出続ける。
 // playwright は広島版のものを借りる (このリポジトリには入れていない)。
 import { chromium } from 'file:///C:/projects/mariokart-Hiroshima/node_modules/playwright/index.mjs';
 import { readFileSync } from 'node:fs';
@@ -21,14 +23,14 @@ const CARDS = [
     file: 'ogp.png',
     title: 'CITY KART',
     sub: '実在の街を走るカートレース',
-    lead: '広島・福山・松江　PLATEAU の3D都市モデルがそのままサーキットに',
+    lead: '広島・福山・呉・三次・松江　PLATEAU の3D都市モデルがそのままサーキットに',
     foot: 'ブラウザで、いますぐ　/　インストール不要　/　無料',
   },
   {
     file: 'ogp-en.png',
     title: 'CITY KART',
     sub: 'Kart racing through real cities',
-    lead: 'Hiroshima, Fukuyama and Matsue, rebuilt from Japan’s PLATEAU 3D city models',
+    lead: 'Hiroshima, Fukuyama, Kure, Miyoshi and Matsue, rebuilt from Japan’s PLATEAU 3D city models',
     foot: 'Play in your browser  /  no install  /  free',
   },
 ];
