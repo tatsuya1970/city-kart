@@ -9,13 +9,22 @@ https://citykart.jp/
 | [広島グランプリ](https://hiroshima.citykart.jp/) | 1周 7.31 km × 2周 | [hiroshima-kart](https://github.com/tatsuya1970/hiroshima-kart) |
 | [福山グランプリ](https://fukuyama.citykart.jp/) | 20.7 km ワンウェイ | [fukuyama-kart](https://github.com/tatsuya1970/fukuyama-kart) |
 | [呉グランプリ](https://kure.citykart.jp/) | 12.8 km ワンウェイ | [kure-kart](https://github.com/tatsuya1970/kure-kart) |
-| [三次グランプリ](https://miyoshi.citykart.jp/) | 1周 6.0 km × 3周 | [miyoshi-kart](https://github.com/tatsuya1970/miyoshi-kart) |
+| [三次グランプリ](https://miyoshi.citykart.jp/) | 1周 6.0 km × 2周 | [miyoshi-kart](https://github.com/tatsuya1970/miyoshi-kart) |
 | [松江グランプリ](https://matsue.citykart.jp/) | 1周 9.6 km × 2周 | [matsue-kart](https://github.com/tatsuya1970/matsue-kart) |
 
 ## 構成
 
-ページは `index.html` 1 枚で、ビルドは Vite です（`npm run dev` → http://localhost:5190/）。
-作りは [Web メタバース](https://github.com/tatsuya1970/hiroshima-metaverse) のトップページに合わせています。
+ビルドは Vite です（`npm run dev` → http://localhost:5190/）。
+
+| ページ | ファイル |
+| --- | --- |
+| トップ（`/` と `/en/`） | `index.html` |
+| コースガイド（`/courses/<街>/`） | `courses/<街>/index.html` |
+| 運営者とサイトについて（`/about/`） | `about/index.html` |
+| プライバシーポリシー（`/privacy/`） | `privacy/index.html` |
+
+トップ以外は日本語だけです。共通の head・ヘッダー・フッターは `parts/` にあり、`<!-- PART:名前 -->` の所に差し込みます。お問い合わせ先の URL は `vite.config.ts` の `CONTACT_URL` だけを直せば全ページに効きます。見た目は `styles/page.css` です。
+トップページの作りは [Web メタバース](https://github.com/tatsuya1970/hiroshima-metaverse) のトップページに合わせています。
 
 - 日本語 / 英語の切替は右上。英語表記は各要素の `data-en` / `data-en-html` に持たせ、選んだ言語は localStorage の `lang` に残します。英語のときは各ゲームへのリンクも英語版（`/en/`）に張り替えます。
 - ヒーローの背景動画は、PC に `videos/hero.mp4`（1920 幅）、スマホ（820px 以下）に `videos/hero-mobile.mp4`（854 幅）を出し分けます。`<source>` を書くとスマホでも重い方の取得が始まるので、src はスクリプトで入れています。
@@ -38,6 +47,19 @@ PORT=5180 node scripts/shot-hiroshima.mjs   # images/card-hiroshima.jpg
 
 動画の並びは `scripts/build-media.mjs` の `CLIPS` です。広島を主役に、福山・松江を 1 本ずつ挟んでいます。
 
+## コースガイドを作る・直す
+
+コースやゲームの数値（ドリフト、アイテムの確率、コインなど）を変えたら、ガイドの文も直してください。文中の距離と急カーブは `make-course-map.mjs` が画面に出す値、ゲームの数値は各ゲームの `src/kart.ts`・`src/items.ts`・`src/main.ts` の値です。
+
+```bash
+node scripts/make-course-map.mjs hiroshima          # images/guide/hiroshima/map.svg と、経由地・急カーブの距離
+PORT=5185 node scripts/shot-places.mjs hiroshima    # images/guide/hiroshima/*-game.jpg（広島版の開発サーバーが要る）
+```
+
+`*-photo.jpg` は各ゲームの `public/photos/` の写真（Wikimedia Commons）の写しです。撮影者とライセンスを写真の下に必ず書きます（元は各ゲームの DATA_LICENSE.md）。
+
+ページを足すときは、`vite.config.ts` の `PAGES`、`public/sitemap.xml`、`public/llms.txt`、トップの `#guides` にも足します。
+
 ## デプロイ
 
 `main` に push すると GitHub Actions（`.github/workflows/deploy.yml`）がビルドして GitHub Pages に出します。
@@ -54,3 +76,5 @@ PORT=5180 node scripts/shot-hiroshima.mjs   # images/card-hiroshima.jpg
 ## ライセンス
 
 3D 都市モデル: [国土交通省 Project PLATEAU](https://www.mlit.go.jp/plateau/)（各ゲームのリポジトリの DATA_LICENSE.md を参照）
+
+コースガイドの写真（`public/images/guide/*/*-photo.jpg`）: Wikimedia Commons。撮影者とライセンス（CC0・CC BY・CC BY-SA）は各ガイドの写真の下に記載

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 日本語 (/) と英語 (/en/) の 2 ページ。互いを hreflang で結んである。
+<!-- トップは日本語 (/) と英語 (/en/) の 2 ページで、互いを hreflang で結んである。
+     コースガイド・運営者・プライバシーポリシーは日本語だけ。中身を直したら lastmod も直す。
      各ゲームは別サイト (hiroshima.citykart.jp など) なので、それぞれの
      sitemap.xml に載せる。Search Console には
      https://citykart.jp/sitemap.xml を登録する。 -->
@@ -10,7 +11,7 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://citykart.jp/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://citykart.jp/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://citykart.jp/" />
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -19,8 +20,20 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://citykart.jp/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://citykart.jp/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://citykart.jp/" />
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://citykart.jp/courses/hiroshima/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://citykart.jp/about/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://citykart.jp/privacy/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
 </urlset>
