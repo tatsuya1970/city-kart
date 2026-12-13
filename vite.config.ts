@@ -8,7 +8,12 @@ const root = import.meta.dirname;
 const CONTACT_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdVu7yz19gVsXH_bzIsvEeC-viMtCPM0s7hR5QV35tPc1pq-w/viewform';
 
 // 読みもののページ。増やしたら public/sitemap.xml と public/llms.txt にも足すこと。
-const PAGES = ['index.html', 'courses/hiroshima/index.html', 'about/index.html', 'privacy/index.html'];
+const PAGES = [
+  'index.html',
+  ...['hiroshima', 'fukuyama', 'kure', 'miyoshi', 'matsue'].map(city => `courses/${city}/index.html`),
+  'about/index.html',
+  'privacy/index.html',
+];
 
 // <!-- PART:名前 --> を parts/名前.html の中身に置き換える（ヘッダーやフッターを 1 か所で直せるように）。
 function parts(): Plugin {

@@ -53,7 +53,8 @@ PORT=5180 node scripts/shot-hiroshima.mjs   # images/card-hiroshima.jpg
 
 ```bash
 node scripts/make-course-map.mjs hiroshima          # images/guide/hiroshima/map.svg と、経由地・急カーブの距離
-PORT=5185 node scripts/shot-places.mjs hiroshima    # images/guide/hiroshima/*-game.jpg（広島版の開発サーバーが要る）
+node scripts/make-course-map.mjs kure --stats       # 図は書かず、直線・道幅・アイテムの位置も含めた数字だけ出す
+PORT=5185 node scripts/shot-places.mjs hiroshima    # images/guide/hiroshima/*-game.jpg（その街のゲームの開発サーバーが要る）
 ```
 
 `*-photo.jpg` は各ゲームの `public/photos/` の写真（Wikimedia Commons）の写しです。撮影者とライセンスを写真の下に必ず書きます（元は各ゲームの DATA_LICENSE.md）。

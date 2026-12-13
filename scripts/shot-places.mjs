@@ -1,8 +1,10 @@
 // コースガイドに載せる、経由地ごとのゲーム画面を撮る — public/images/guide/<街>/<名前>-game.jpg
-//   1) ../mariokart-Hiroshima で開発サーバーを立てる（例: npx vite --port 5185）
+//   1) その街のゲームのリポジトリ（../mariokart-Hiroshima、../kart-fukuyama など）で開発サーバーを立てる
+//      （例: npx vite --port 5185）
 //   2) PORT=5185 node scripts/shot-places.mjs hiroshima [名前 ...]
 //
-// 名前を並べると、その地点だけ撮り直す。wp は各ゲームの data/course.json の経由地の番号（0 始まり）。
+// 名前を並べると、その地点だけ撮り直す。wp は各ゲームの data/course.json の経由地の番号（0 始まり）、
+// idx は走行線の点の番号（2m 間隔）。
 // playwright は広島版のものを借りる。HUD は消し、800x450（写真と同じ大きさ）で書き出す。
 import { chromium } from 'file:///C:/projects/mariokart-Hiroshima/node_modules/playwright/index.mjs';
 import { spawnSync } from 'node:child_process';
@@ -23,10 +25,69 @@ const SHOTS = {
     { name: 'hakushima', wp: 19 },
     { name: 'futaba', wp: 21 },
     { name: 'north', wp: 22 },
-    // 名所を全体が見える位置から撮る (photo = 緯度,経度,注視点の高さ,距離,方位。方位 0 が南、90 が東)
+    // 名所を全体が見える位置から撮る (photo = 緯度,経度,注視点の高さ,距離,方位。方位 0 が南、90 が東)。
+    // 空はカートを中心に描かれるので、スタートから遠い所では idx も渡してカートを近くに置く
     { name: 'dome-wide', photo: '34.39549,132.45358,9,80,55' },
     { name: 'peacewing-wide', photo: '34.40167,132.45389,14,230,25' },
     { name: 'castle-wide', photo: '34.40180,132.45968,12,300,205' },
+  ],
+  fukuyama: [
+    { name: 'station', wp: 0 },
+    { name: 'irifune', idx: 693 },
+    { name: 'castle', wp: 2 },
+    { name: 'kusadoinari', wp: 3 },
+    { name: 'kusado', wp: 4 },
+    { name: 'ashida', wp: 5 },
+    { name: 'minomi', wp: 6 },
+    { name: 'tajiri', wp: 7 },
+    { name: 'tomo', wp: 8 },
+    { name: 'viaduct', idx: 1005 },
+    { name: 'castle-wide', photo: '34.49104,133.36113,12,90,20', idx: 1830 },
+    { name: 'ashida-wide', photo: '34.44994,133.38961,14,150,60', idx: 6140 },
+    { name: 'joyato-wide', photo: '34.382446,133.380795,6,42,250', idx: 10300 },
+  ],
+  kure: [
+    { name: 'station', photo: '34.24476,132.5579,7,85,140' },
+    { name: 'route31', wp: 1 },
+    { name: 'yamato', wp: 3 },
+    { name: 'kuramoto', wp: 5 },
+    { name: 'cityhall', wp: 4 },
+    { name: 'hondori', wp: 6 },
+    { name: 'megane', wp: 7 },
+    { name: 'irifune', wp: 8 },
+    { name: 'alley', wp: 10 },
+    { name: 'keigoya', wp: 11 },
+    { name: 'ondobridge', idx: 6092 },
+    { name: 'goal', idx: 6352 },
+    { name: 'akishio-wide', photo: '34.241972,132.555213,5,75,330', idx: 1130 },
+    { name: 'spiral-wide', photo: '34.19515,132.53760,10,260,150', idx: 6040 },
+    { name: 'shipyard-wide', photo: '34.2324,132.5564,15,420,250', idx: 3200 },
+    { name: 'battleship-wide', photo: '34.2035,132.5380,12,330,330', idx: 5300 },
+  ],
+  miyoshi: [
+    { name: 'cityhall', wp: 1 },
+    { name: 'tomoe', wp: 2 },
+    { name: 'hondori', wp: 3 },
+    { name: 'mononoke', wp: 4 },
+    { name: 'ozekiyama', wp: 5 },
+    { name: 'iwai', wp: 6 },
+    { name: 'kotobuki', wp: 8 },
+    { name: 'tokaichi', wp: 9 },
+    { name: 'okubi', idx: 1222 },
+    { name: 'ukai-wide', photo: '34.80700,132.84780,3,62,235' },
+    { name: 'station-wide', photo: '34.80291,132.85616,4,52,200' },
+  ],
+  matsue: [
+    { name: 'station', wp: 0 },
+    { name: 'kunibiki', wp: 1 },
+    { name: 'prefoffice', wp: 2 },
+    { name: 'shiomi', wp: 4 },
+    { name: 'cityhall', wp: 5 },
+    { name: 'ohashi', wp: 6 },
+    { name: 'sunset', wp: 7 },
+    { name: 'crossing', photo: '35.45395,133.05130,1,32,290', idx: 3800 },
+    { name: 'castle-wide', photo: '35.4752,133.0506,14,70,40', idx: 1400 },
+    { name: 'yomegashima-wide', photo: '35.45617,133.04671,4,85,75', idx: 3560 },
   ],
 };
 
@@ -42,7 +103,7 @@ mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--hide-scrollbars'] });
 for (const shot of SHOTS[city].filter(s => !only.length || only.includes(s.name))) {
   const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
-  const at = shot.photo ? `photo=${shot.photo}` : `wp=${shot.wp}`;
+  const at = [shot.photo && `photo=${shot.photo}`, shot.idx && `idx=${shot.idx}`, shot.wp !== undefined && `wp=${shot.wp}`].filter(Boolean).join('&');
   await page.goto(`http://localhost:${PORT}/?debug=1&${at}&cam=0&nofps=1&nohud=1&ahead=1&q=high&lang=ja`, { waitUntil: 'load' });
   await page.waitForFunction(() => window.__debug, null, { timeout: 300000 });
   await page.waitForTimeout(2500);

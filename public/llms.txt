@@ -24,6 +24,10 @@
 
 - [シティカート トップ](https://citykart.jp/): 5作の入口。英語版 https://citykart.jp/en/
 - [広島グランプリ コースガイド](https://citykart.jp/courses/hiroshima/): 見どころ13か所の写真とゲーム画面、急カーブ8か所の位置、ドリフト・アイテム・コインの数値、街の作り方
+- [福山グランプリ コースガイド](https://citykart.jp/courses/fukuyama/): 見どころ10か所の写真とゲーム画面、急カーブ16か所の位置、道幅の変わり方、芦田川・二段高架・常夜燈の作り方
+- [呉グランプリ コースガイド](https://citykart.jp/courses/kure/): 見どころ14か所の写真とゲーム画面、急カーブ12か所の位置、音戸大橋の二重らせんの走り方、海岸線・跨線橋の作り方
+- [三次グランプリ コースガイド](https://citykart.jp/courses/miyoshi/): 見どころ9か所の写真とゲーム画面、急カーブ12か所の位置、もののけの出る場所とよけ方、盆地の川と橋の作り方
+- [松江グランプリ コースガイド](https://citykart.jp/courses/matsue/): 見どころ9か所の写真とゲーム画面、急カーブ20か所の位置、浜乃木の踏切の渡り方、松江城天守（LOD3）と宍道湖の作り方
 - [運営者とサイトについて](https://citykart.jp/about/): 運営者 Takemura TechLab の紹介、更新の記録、お問い合わせ先
 - [Project PLATEAU](https://www.mlit.go.jp/plateau/): 3D都市モデルの出どころ（国土交通省）
 - [GitHub](https://github.com/tatsuya1970): ソースコード（hiroshima-kart / fukuyama-kart / kure-kart / miyoshi-kart / matsue-kart / city-kart）

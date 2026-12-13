@@ -11,7 +11,7 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://citykart.jp/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://citykart.jp/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://citykart.jp/" />
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -20,17 +20,33 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://citykart.jp/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://citykart.jp/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://citykart.jp/" />
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://citykart.jp/courses/hiroshima/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://citykart.jp/courses/fukuyama/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://citykart.jp/courses/kure/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://citykart.jp/courses/miyoshi/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://citykart.jp/courses/matsue/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://citykart.jp/about/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://citykart.jp/privacy/</loc>
