@@ -59,6 +59,17 @@ PORT=5185 node scripts/shot-places.mjs hiroshima    # images/guide/hiroshima/*-g
 
 `*-photo.jpg` は各ゲームの `public/photos/` の写真（Wikimedia Commons）の写しです。撮影者とライセンスを写真の下に必ず書きます（元は各ゲームの DATA_LICENSE.md）。
 
+## 制作記を作る・直す
+
+`making/<話の名前>/index.html` に置きます。「5つの街に水を張る」の地図は、各ゲームの `data/dem_grid.bin`（地形データを 5m のマス目にした控え。git には入っていない）から描きます。水面の決め方を変えたら、図と文中の数字を作り直してください。
+
+```bash
+python scripts/make-water-maps.py                          # images/making/water/ の地図と、文中の数字（numpy・scipy・Pillow が要る）
+python scripts/make-water-maps.py --terrain <フォルダ>      # 当時の決め方のままの terrain.bin
+PORT=5411 TERRAIN_DIR=<フォルダ> node scripts/shot-places.mjs water-kure      # それに差し替えたゲーム画面
+PORT=5412 TERRAIN_DIR=<フォルダ> node scripts/shot-places.mjs water-fukuyama
+```
+
 ページを足すときは、`vite.config.ts` の `PAGES`、`public/sitemap.xml`、`public/llms.txt`、トップの `#guides` にも足します。
 
 ## デプロイ

@@ -8,7 +8,7 @@
 // playwright は広島版のものを借りる。HUD は消し、800x450（写真と同じ大きさ）で書き出す。
 import { chromium } from 'file:///C:/projects/mariokart-Hiroshima/node_modules/playwright/index.mjs';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 
 const SHOTS = {
@@ -89,6 +89,16 @@ const SHOTS = {
     { name: 'castle-wide', photo: '35.4752,133.0506,14,70,40', idx: 1400 },
     { name: 'yomegashima-wide', photo: '35.45617,133.04671,4,85,75', idx: 3560 },
   ],
+  // 制作記「5つの街に水を張る」(public/images/making/water/)。terrain はゲームの terrain.bin と差し替えて撮る。
+  // 先に python scripts/make-water-maps.py --terrain <フォルダ> で作り、TERRAIN_DIR=<フォルダ> で渡す
+  'water-kure': [
+    { name: 'kure-land', photo: '34.22600,132.54700,6,260,120', idx: 4150, terrain: 'kure.bin' },
+    { name: 'kure-sea', photo: '34.22600,132.54700,6,260,120', idx: 4150 },
+  ],
+  'water-fukuyama': [
+    { name: 'fukuyama-sunk', photo: '34.4570,133.3850,8,420,250', idx: 5750, terrain: 'fukuyama.bin' },
+    { name: 'fukuyama-fixed', photo: '34.4570,133.3850,8,420,250', idx: 5750 },
+  ],
 };
 
 const [city, ...only] = process.argv.slice(2);
@@ -97,13 +107,17 @@ if (!SHOTS[city]) {
   process.exit(1);
 }
 const PORT = process.env.PORT ?? '5185';
-const outDir = path.resolve(import.meta.dirname, '..', 'public/images/guide', city);
+const outDir = path.resolve(import.meta.dirname, '..', 'public/images', city.startsWith('water-') ? 'making/water' : `guide/${city}`);
 mkdirSync(outDir, { recursive: true });
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--hide-scrollbars'] });
 for (const shot of SHOTS[city].filter(s => !only.length || only.includes(s.name))) {
   const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
   const at = [shot.photo && `photo=${shot.photo}`, shot.idx && `idx=${shot.idx}`, shot.wp !== undefined && `wp=${shot.wp}`].filter(Boolean).join('&');
+  if (shot.terrain) {
+    const body = readFileSync(path.join(process.env.TERRAIN_DIR ?? '.', shot.terrain));
+    await page.route(/\/data\/terrain\.bin/, r => r.fulfill({ body, contentType: 'application/octet-stream' }));
+  }
   await page.goto(`http://localhost:${PORT}/?debug=1&${at}&cam=0&nofps=1&nohud=1&ahead=1&q=high&lang=ja`, { waitUntil: 'load' });
   await page.waitForFunction(() => window.__debug, null, { timeout: 300000 });
   await page.waitForTimeout(2500);

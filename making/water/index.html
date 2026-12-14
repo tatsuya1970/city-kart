@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <!-- PART:head -->
+  <title>5つの街に水を張る — 3D都市モデルで海と川を見分ける | シティカート制作記</title>
+  <meta name="description" content="実在の街を走るカートレース「シティカート」の制作記。国の3D都市モデルから海と川を見分ける方法は、街が変わるたびに通用しなくなりました。沈んだ水田、陸になった呉湾、標高150mの川、海より低い福山の街を、実際のデータで描いた地図とゲーム画面で紹介します。" />
+  <link rel="canonical" href="https://citykart.jp/making/water/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="City Kart" />
+  <meta property="og:title" content="5つの街に水を張る — 3D都市モデルで海と川を見分ける" />
+  <meta property="og:description" content="沈んだ水田、陸になった呉湾、標高150mの川。海と川の見分け方は、街が変わるたびに通用しなくなりました。シティカートの制作記。" />
+  <meta property="og:url" content="https://citykart.jp/making/water/" />
+  <meta property="og:image" content="https://citykart.jp/images/making/water/fukuyama-sunk-game.jpg" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "5つの街に水を張る — 3D都市モデルで海と川を見分ける",
+        "image": "https://citykart.jp/images/making/water/fukuyama-sunk-game.jpg",
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "inLanguage": "ja",
+        "mainEntityOfPage": "https://citykart.jp/making/water/",
+        "author": { "@type": "Organization", "name": "Takemura TechLab", "url": "https://citykart.jp/about/" },
+        "publisher": { "@type": "Organization", "name": "Takemura TechLab", "url": "https://citykart.jp/about/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "シティカート", "item": "https://citykart.jp/" },
+          { "@type": "ListItem", "position": 2, "name": "制作記: 5つの街に水を張る", "item": "https://citykart.jp/making/water/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- PART:header -->
+  <main class="wrap">
+    <p class="crumbs"><a href="/">シティカート</a> › 制作記</p>
+    <h1>5つの街に水を張る</h1>
+    <p class="lead">
+      シティカートの街は、国土交通省の3D都市モデルから起こしています。地面の高さも入っているので、低い所を水にすれば海や川ができるはずでした。
+      ところが、この決め方は街が変わるたびに通用しなくなります。水田が沈み、海が陸になり、5つ目の街の川は標高150mにありました。そして、できたと思っていた福山では、街がまるごと海に沈んでいました。
+    </p>
+
+    <figure class="wide">
+      <div class="pair">
+        <figure><img src="/images/making/water/kure-land-game.jpg" alt="海が陸のままの呉。造船所の前に、何もない平らな地面が沖まで続く" width="800" height="450" /><figcaption>海を見分けられなかったときの呉</figcaption></figure>
+        <figure><img src="/images/making/water/kure-sea-game.jpg" alt="今の呉。同じ場所が海になり、護衛艦と潜水艦が岸壁に並ぶ" width="800" height="450" /><figcaption>今の呉。同じ場所に、護衛艦と潜水艦が並ぶ</figcaption></figure>
+      </div>
+      <figcaption>アレイからすこじまの前を、同じ位置から撮ったゲーム画面（撮影用の視点）。海が陸のままの画面は、当時の決め方で作り直した地形に差し替えて撮りました。</figcaption>
+    </figure>
+
+    <h2 id="why">水を間違えると、橋が架からない</h2>
+    <p>
+      3D都市モデルの地形データは、地面を細かい三角形で覆ったものです。入っているのは高さだけで、「ここは海」という印はありません。
+      ゲームではこれを5m間隔のマス目に直し、1マスずつ水か陸かを決めています。呉だけで約242万マスあります。
+    </p>
+    <p>
+      水と決まったマスには水面を張ります。道がその上を通れば、そこは橋になります。
+      つまり、川を陸と間違えると橋が消えて道が地面を走り、陸を水と間違えると街が沈みます。
+    </p>
+    <p>
+      この記事の地図は、残してある地形データに当時の決め方を当て直して描きました。色の意味はどの図も同じです。
+    </p>
+    <ul class="map-key">
+      <li><span class="sw water"></span>水と決めた所</li>
+      <li><span class="sw wrong"></span>間違えた所（沈んだ陸、または陸になった水）</li>
+      <li><span class="sw course"></span>コース</li>
+    </ul>
+
+    <h2 id="hiroshima">広島: 低い所は水</h2>
+    <p>
+      最初に作った広島では、高さだけで決めました。標高0.4m未満は水。1m未満は、その水につながっていれば水。1.6m未満も、水から40m以内なら水とします。
+      段階を分けたのは、猿猴川のように、干潟があって川底が高めに入っている川も拾うためです。
+    </p>
+    <p>
+      この決め方では、中央公園のあたりも川になりました。平らで低いからです。そのままではスタジアムの足元が水になるので、公園を作る処理の中で、まわりの陸の高さに合わせて埋めています。
+    </p>
+
+    <h2 id="matsue">松江: 沈んだ水田</h2>
+    <p>
+      同じ決め方を松江に当てはめると、0.62km²の陸が沈みました。松江は低い街です。水田は標高0.9mから1.1m、市街地でも1.4m前後しかなく、広島の決め方にそのまま引っかかります。
+    </p>
+    <div class="pair maps">
+      <figure><img src="/images/making/water/matsue-1m.jpg" alt="広島の決め方を当てた松江の地図。大橋川の中州や松江城の北西、堀の両側がオレンジ色になっている" width="900" height="1114" loading="lazy" /><figcaption>広島の決め方を当てた松江。大橋川の中州や、城の北西の低い土地が沈む</figcaption></figure>
+      <figure><img src="/images/making/water/matsue-now.jpg" alt="今の松江の地図。宍道湖と大橋川、堀が青く塗られている" width="900" height="1114" loading="lazy" /><figcaption>今の松江。水とみなす高さを0.3m未満に下げた</figcaption></figure>
+    </div>
+    <p>
+      測ってみると、宍道湖はデータが空白で、大橋川と堀川の水面は標高0m前後でした。そこで、水とみなす高さを0.3m未満に下げました。0.6m未満までは、水から10m以内に限って水にしています。
+      湖に細長く残った浅瀬は、一番高い所でも1.5mに届かない小さな陸として、水へ戻しました。
+    </p>
+    <p>
+      引き換えに、幅の狭い堀は点線のように途切れました。5mのマス目では、細い堀の水面を拾いきれない所があります。
+    </p>
+
+    <h2 id="fukuyama">福山: 街より高い川</h2>
+    <p>
+      福山では、今度は川が消えました。芦田川は河口堰で水をせき止めているので、水面が標高1.8mほどに保たれています。0.3m未満を水とする松江の決め方では、川がまるごと陸になります。
+    </p>
+    <p>
+      水とみなす高さを川に合わせて2.1mまで上げると、川は出ますが、20km²の陸が沈みます。高さだけで決めるのは、ここで行き詰まりました。
+      そこで OpenStreetMap にある川の輪郭を重ね、その内側を水にしています。ただし標高6m以上の所は除きます。データには橋の路面も入っていて、一緒に沈めてしまうからです。
+    </p>
+    <div class="pair maps">
+      <figure><img src="/images/making/water/fukuyama-low.jpg" alt="松江の決め方を当てた福山の地図。芦田川がオレンジ色になり、東側の低い街と田尻町の沖にもオレンジ色が広がる" width="900" height="1390" loading="lazy" /><figcaption>松江の決め方を当てた福山。芦田川が陸になる</figcaption></figure>
+      <figure><img src="/images/making/water/fukuyama-river.jpg" alt="川の輪郭を重ねた福山の地図。芦田川は青くなったが、東側の低い街と田尻町の沖はオレンジ色のまま" width="900" height="1390" loading="lazy" /><figcaption>川の輪郭を重ねた福山。芦田川は直ったが、オレンジの所はまだ残っている</figcaption></figure>
+    </div>
+    <p>
+      福山グランプリは、この形で公開しました。芦田川のほかにも広い間違いが残っていたことに気づいたのは、3か月近くあとです。その話は<a href="#sunk-town">最後の章</a>に書きます。
+    </p>
+
+    <h2 id="kure">呉: 海が陸になっていた</h2>
+    <p>
+      呉では、間違いの向きが逆でした。アレイからすこじまの前に潜水艦を並べようとしても、置ける水面が見つからなかったのです。
+    </p>
+    <p>
+      調べると、呉の地形データには海の上にも面が張られていました。対岸の護岸どうしを三角形でつないだもので、高さは1mから3mほど。
+      呉湾も音戸の瀬戸も、データの上では低い平地です。高さで決める方法で水になるのは、今の水面の41%だけでした。
+    </p>
+    <div class="pair maps">
+      <figure><img src="/images/making/water/kure-low.jpg" alt="高さだけで決めた呉の地図。呉湾と東側の海がオレンジ色になっている" width="900" height="1030" loading="lazy" /><figcaption>高さだけで決めた呉。13km²の海が陸になる</figcaption></figure>
+      <figure><img src="/images/making/water/kure-now.jpg" alt="今の呉の地図。呉湾と音戸の瀬戸、東側の海が青く塗られている" width="900" height="1030" loading="lazy" /><figcaption>今の呉。海岸線で区切って、海と陸を決めた</figcaption></figure>
+    </div>
+    <p>
+      高さが使えないので、OpenStreetMap の海岸線で地図を区切り、海の側だけを水にすることにしました。難しかったのは、どちらが海の側かを決めることです。
+    </p>
+
+    <h3>1つめ: データの無い所から塗る → 島が沈む</h3>
+    <p>
+      沖には、地形データが空白の所があります。そこを海とみなし、海岸線にぶつかるまで水を広げました。
+      すると、音戸大橋の先の倉橋島が沈みます。島は地図の下の端で切れていて、その端に空白のマスが並んでいたためです。島の中から水が湧き、海岸線の内側を満たしました。
+    </p>
+
+    <h3>2つめ: 海岸線の右から塗る → 街が沈む</h3>
+    <p>
+      OpenStreetMap の海岸線には、進む向きの右側を海にするという約束があります。そこで、線のすぐ右に点を打ち、そこから水を広げました。
+      今度は呉の街ごと、38km²が沈みました。狭い入り江では、右に打った点が対岸の陸に落ちることがあります。当時の方法を当て直して数えると、市街地の側に落ちた点は4マス。それだけで、街も山もすべて水になりました。
+    </p>
+    <div class="pair maps">
+      <figure><img src="/images/making/water/kure-try1.jpg" alt="1つめの方法の地図。左下の倉橋島がオレンジ色になっている" width="900" height="1030" loading="lazy" /><figcaption>1つめの方法。左下の倉橋島が沈む</figcaption></figure>
+      <figure><img src="/images/making/water/kure-try2.jpg" alt="2つめの方法の地図。呉の市街地と山、倉橋島までオレンジ色になっている" width="900" height="1030" loading="lazy" /><figcaption>2つめの方法。市街地も山も沈む</figcaption></figure>
+    </div>
+
+    <h3>3つめ: 多数決</h3>
+    <p>
+      どちらの失敗も、ごくわずかな間違いが全体に広がったものです。そこで、1点から塗り広げるのをやめました。
+    </p>
+    <p>
+      海岸線で区切ると、呉の地図は56の区画に分かれます。線の右と左に点を打ち、区画ごとに「海」と「陸」の票を数えて、多いほうに決めます。大きな3つの区画は、こうなりました。
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>区画</th><th>広さ</th><th>海の票</th><th>陸の票</th><th>結果</th></tr></thead>
+        <tbody>
+          <tr><th>市街地と山</th><td>36.8km²</td><td>47</td><td>12,350</td><td>陸</td></tr>
+          <tr><th>呉湾と東の海</th><td>21.6km²</td><td>14,760</td><td>385</td><td>海</td></tr>
+          <tr><th>倉橋島</th><td>1.5km²</td><td>15</td><td>2,291</td><td>陸</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      市街地にも、間違って「海」と入った票が47あります。2つめの方法なら、このうちの1票で街が沈みます。多数決なら、12,350票の前で結果は変わりません。
+      海になった区画は56のうち9つ。潜水艦3隻と護衛艦2隻は、今の場所に並びました。
+    </p>
+
+    <h2 id="miyoshi">三次: 標高150mの川</h2>
+    <p>
+      三次は海から離れた盆地です。地形データの一番低い所でも標高145mあり、低さでは1マスも川になりません。海岸線もありません。
+    </p>
+    <p>
+      使ったのは、OpenStreetMap の川の中心線です。線に沿って進みながら、まわり60mで一番低い高さを、その場所の水位とみなします。
+      まず線の両側15mを水にし、そこから「水位より0.8m高い所」までを水として広げました。河川敷は水位より2m以上高いので、水は上がってきません。
+    </p>
+    <div class="pair maps">
+      <figure><img src="/images/making/water/miyoshi-03.jpg" alt="水位より0.3m高い所までを水にした三次の地図。江の川の西岸などがオレンジ色になっている" width="900" height="777" loading="lazy" /><figcaption>「水位より0.3m高い所まで」にした三次。浅瀬が陸のまま残り、川がやせる</figcaption></figure>
+      <figure><img src="/images/making/water/miyoshi-now.jpg" alt="今の三次の地図。西城川、馬洗川、江の川が青くつながっている" width="900" height="777" loading="lazy" /><figcaption>今の三次。「0.8m高い所まで」に広げた</figcaption></figure>
+    </div>
+    <p>
+      ゲームの水面は、1枚の平らな面です。一方、三次の川は地図の範囲だけで10m下ります。上流の西城川は標高155m、巴橋で150m、祝橋で147m、下流の江の川は145m。
+      ゲームでは巴橋の水位に合わせたので、西城川の上流は実物より深く、江の川の下流は河川敷の低い所が水に浸かって見えます。
+    </p>
+
+    <h2 id="sunk-town">もう一度、福山: 海より低い街</h2>
+    <p>
+      この記事の地図を描いていて、福山の間違いが見つかりました。芦田川の東側と水呑町に広がる街が、海になっていたのです。
+    </p>
+    <div class="pair maps">
+      <figure><img src="/images/making/water/fukuyama-sunk-game.jpg" alt="直す前の福山グランプリを上空から見たところ。芦田川の東側の街で、建物が水の中に並んでいる" width="800" height="450" loading="lazy" /><figcaption>直す前。右の道がコースで、その左の街が水に浸かっている</figcaption></figure>
+      <figure><img src="/images/making/water/fukuyama-fixed-game.jpg" alt="直したあとの福山グランプリ。同じ場所で、建物が陸の上に並び、道路がつながっている" width="800" height="450" loading="lazy" /><figcaption>直したあと。同じ位置から（どちらも撮影用の視点）</figcaption></figure>
+    </div>
+    <p>
+      このあたりの標高は、マイナス0.6mから0.4mほどです。実際には道路が通り、建物の並ぶ陸ですが、0.3m未満を水とする決め方では海になります。
+      広さは9.9km²。実在の道路207km分と、ゲームに建てた3,761棟が、水の上に乗っていました。13km地点の水呑町では、コースの両側が水に見えていました。
+    </p>
+    <p>
+      逆の間違いもありました。芦田川の河口の先から田尻町の沖にかけて、1.2km²の海が陸になっていたのです。ここの海面は、データに標高0.9mほどの面として入っています。
+      つまり、街のほうが海より低い。どの高さに線を引いても、この2つは分けられません。
+    </p>
+    <p>
+      そこで、呉の決め方を福山に移しました。海岸線で区切り、多数決で決めた海の側で、標高1.2m未満の所を水にします。川は輪郭の内側のまま。海でも川でもない所は、どれだけ低くても陸です。
+      移すだけでは足りず、直した所が3つあります。
+    </p>
+    <ul>
+      <li><strong>水路:</strong> 低い所をすべて陸にすると、街の中の水路まで消えます。OpenStreetMap の水路の線のそばで、まわりより0.6m以上低い溝だけを水に戻しました。コースが13km地点で渡る水呑町の水路も、これで残っています。</li>
+      <li><strong>水面の高さ:</strong> ゲームの海は、標高マイナス0.4mに敷いた1枚の面です。それより低い街は、陸と決めても水の下に隠れます。マイナス0.1mより低い4.7km²を、その高さまで持ち上げました。</li>
+      <li><strong>護岸:</strong> 海沿いの県道で、路肩の護岸が海と判定されました。すると道が橋とみなされ、1m持ち上がります。海面は平らなので、急な斜面は陸に残すことにしました。</li>
+    </ul>
+    <div class="pair maps one">
+      <figure><img src="/images/making/water/fukuyama-now.jpg" alt="今の福山の地図。芦田川と港、田尻町の沖が青く、東側の街は陸に戻っている。街の中には細い水路が残る" width="900" height="1390" loading="lazy" /><figcaption>今の福山。街は陸に、田尻町の沖は海に戻った</figcaption></figure>
+    </div>
+    <p>
+      2026年12月に、この地形へ差し替えました。水の上に残った建物は、海ぎわの1棟だけです。
+      水呑町の道は、水の上だと思われて2か所が橋になっていました。いまは実際の地面の高さまで、最大で1m下がっています。
+    </p>
+
+    <h2 id="summary">街ごとの決め方</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>街</th><th>水の決め方</th><th>前の街の決め方では</th></tr></thead>
+        <tbody>
+          <tr><th>広島</th><td>標高0.4m未満。1m未満は、水につながっていれば水</td><td>（最初の街）</td></tr>
+          <tr><th>松江</th><td>標高0.3m未満</td><td>水田が沈む</td></tr>
+          <tr><th>福山</th><td>海は呉と同じ多数決。川は輪郭、水路は線のそばの溝。ほかは低くても陸</td><td>芦田川が消え、低い街が沈む</td></tr>
+          <tr><th>呉</th><td>海岸線で区切り、区画ごとに多数決。川は輪郭を使う</td><td>海の6割が陸になる</td></tr>
+          <tr><th>三次</th><td>川の中心線から、水位を測りながら広げる</td><td>川が1マスも出ない</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      同じ国の、同じ形式のデータでも、海を空白にした街と、面で覆った街があります。川の水面が街より高い所も、街が海より低い所もありました。
+      水の決め方が5通りあるのは、そのためです。
+    </p>
+
+    <h2 id="credits">データの出典</h2>
+    <p>
+      3D都市モデル: <a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国土交通省「3D都市モデル（Project PLATEAU）」</a>の広島市（2024年度）・松江市（2024年度）・福山市（2020年度）・呉市（2020年度）・三次市（2022年度）を加工して作成（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）。
+      海岸線、川の輪郭と中心線、水路、道路: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>（ODbL）。
+    </p>
+    <p>
+      地図の陰影は地形データの高さから計算しました。面積と標高は、5mのマス目で数えた値です。道路の長さは、地図の範囲にある橋以外の道路で数えました。
+    </p>
+
+    <h2 id="others">街ごとのコースガイド</h2>
+    <p><a href="/courses/hiroshima/">広島グランプリ</a> / <a href="/courses/fukuyama/">福山グランプリ</a> / <a href="/courses/kure/">呉グランプリ</a> / <a href="/courses/miyoshi/">三次グランプリ</a> / <a href="/courses/matsue/">松江グランプリ</a></p>
+    <p><a class="btn" href="/#courses">走る街を選ぶ</a></p>
+    <p class="small">公開: 2026年12月14日 / 内容の誤りに気づかれたら、<a href="__CONTACT_URL__" target="_blank" rel="noopener">お問い合わせ</a>からお知らせください。</p>
+  </main>
+  <!-- PART:footer -->
+</body>
+</html>

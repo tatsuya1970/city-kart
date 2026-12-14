@@ -114,6 +114,16 @@ table.spec { max-width: 42em; }
 .pair.one { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
 @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
 
+/* 制作記の地図: 縦長の図を 2 枚並べる。狭い画面でも 1 枚ずつなら文字が読める */
+.pair.maps { margin: 22px 0 28px; }
+.pair + figcaption { margin-top: 10px; }
+.map-key { display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 0; list-style: none; font-size: 14px; }
+.map-key li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.map-key .sw { flex: none; width: 22px; height: 14px; border-radius: 3px; }
+.map-key .water { background: #2f8fd6; }
+.map-key .wrong { background: #e5702a; }
+.map-key .course { height: 4px; background: #eef1f4; }
+
 .history { padding: 0; list-style: none; }
 .history li { display: grid; grid-template-columns: 8.5em 1fr; gap: 0 12px; padding: 8px 0; margin: 0; border-bottom: 1px solid var(--line); }
 .history time { color: var(--muted); font-variant-numeric: tabular-nums; }

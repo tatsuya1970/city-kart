@@ -11,6 +11,7 @@ const CONTACT_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdVu7yz19gVsXH_bzI
 const PAGES = [
   'index.html',
   ...['hiroshima', 'fukuyama', 'kure', 'miyoshi', 'matsue'].map(city => `courses/${city}/index.html`),
+  'making/water/index.html',
   'about/index.html',
   'privacy/index.html',
 ];
