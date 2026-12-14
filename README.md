@@ -70,6 +70,16 @@ PORT=5411 TERRAIN_DIR=<フォルダ> node scripts/shot-places.mjs water-kure    
 PORT=5412 TERRAIN_DIR=<フォルダ> node scripts/shot-places.mjs water-fukuyama
 ```
 
+「無いはずの踏切」の断面図と地図は、`scripts/crossing-figures.json`（ゲームを動かして読み取った線路・道・地面の高さと、OpenStreetMap の線路と道路）から描きます。「直す前」の画面は、直すコミットの 1 つ前を別のフォルダに取り出し、ビルドして撮ります。福山は `7ee9027~1`、呉は `1e10637~1`、広島は `967ce34` です。
+
+```bash
+node scripts/make-crossing-figures.mjs                            # images/making/crossing/ の図
+PORT=5431 node scripts/shot-places.mjs crossing-fukuyama-old      # 直す前の版。今の版は crossing-fukuyama
+PORT=5432 node scripts/shot-places.mjs crossing-kure-old          # 同じく crossing-kure
+PORT=5433 node scripts/shot-places.mjs crossing-hiroshima-old     # 同じく crossing-hiroshima
+PORT=5424 node scripts/shot-places.mjs crossing-matsue
+```
+
 ページを足すときは、`vite.config.ts` の `PAGES`、`public/sitemap.xml`、`public/llms.txt`、トップの `#guides` にも足します。
 
 ## デプロイ

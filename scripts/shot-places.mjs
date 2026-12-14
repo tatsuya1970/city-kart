@@ -99,6 +99,27 @@ const SHOTS = {
     { name: 'fukuyama-sunk', photo: '34.4570,133.3850,8,420,250', idx: 5750, terrain: 'fukuyama.bin' },
     { name: 'fukuyama-fixed', photo: '34.4570,133.3850,8,420,250', idx: 5750 },
   ],
+  // 制作記「無いはずの踏切」(public/images/making/crossing/)。train は [緯度, 経度, 半径 m] で、列車がそこへ来た瞬間で止めて撮る。
+  // -old は直す前の版で撮る。作り方は README の「制作記を作る・直す」
+  'crossing-fukuyama-old': [
+    { name: 'fukuyama-before', photo: '34.49203,133.37499,4,75,25', idx: 1000, train: [34.49203, 133.37499, 8] },
+    { name: 'castle-before', photo: '34.48885,133.35827,4,70,160', idx: 2140, train: [34.48885, 133.35827, 8] },
+  ],
+  'crossing-fukuyama': [
+    { name: 'fukuyama-after', photo: '34.49203,133.37499,4,75,25', idx: 1000, train: [34.49203, 133.37499, 8] },
+    { name: 'castle-after', photo: '34.48885,133.35827,4,70,160', idx: 2140, train: [34.48885, 133.35827, 8] },
+  ],
+  'crossing-kure-old': [{ name: 'kure-before', photo: '34.24647,132.55222,9,24,60', idx: 690, train: [34.24648, 132.55225, 6] }],
+  'crossing-kure': [{ name: 'kure-after', photo: '34.24647,132.55222,9,24,60', idx: 690, train: [34.24648, 132.55225, 6] }],
+  'crossing-hiroshima-old': [
+    { name: 'hakushima-before', photo: '34.40298,132.46221,2,60,345', idx: 2730, train: [34.40298, 132.46221, 12] },
+    { name: 'futaba-before', idx: 3186 },
+  ],
+  'crossing-hiroshima': [
+    { name: 'hakushima-after', photo: '34.40298,132.46221,2,60,345', idx: 2730 },
+    { name: 'futaba-after', idx: 3186, train: [34.40337, 132.46906, 14] },
+  ],
+  'crossing-matsue': [{ name: 'matsue-now', photo: '35.45391,133.05131,2,60,250', idx: 3800, train: [35.45391, 133.05131, 10] }],
 };
 
 const [city, ...only] = process.argv.slice(2);
@@ -107,7 +128,7 @@ if (!SHOTS[city]) {
   process.exit(1);
 }
 const PORT = process.env.PORT ?? '5185';
-const outDir = path.resolve(import.meta.dirname, '..', 'public/images', city.startsWith('water-') ? 'making/water' : `guide/${city}`);
+const outDir = path.resolve(import.meta.dirname, '..', 'public/images', /^(water|crossing)-/.test(city) ? `making/${city.split('-')[0]}` : `guide/${city}`);
 mkdirSync(outDir, { recursive: true });
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--hide-scrollbars'] });
@@ -120,6 +141,24 @@ for (const shot of SHOTS[city].filter(s => !only.length || only.includes(s.name)
   }
   await page.goto(`http://localhost:${PORT}/?debug=1&${at}&cam=0&nofps=1&nohud=1&ahead=1&q=high&lang=ja`, { waitUntil: 'load' });
   await page.waitForFunction(() => window.__debug, null, { timeout: 300000 });
+  if (shot.train) {
+    const repo = city.split('-')[1] === 'hiroshima' ? 'mariokart-Hiroshima' : `kart-${city.split('-')[1]}`;
+    const o = JSON.parse(readFileSync(path.resolve(import.meta.dirname, '../..', repo, 'data/course.json'), 'utf8')).origin;
+    const [lat, lon, r] = shot.train;
+    const came = await page.evaluate(([x, z, r]) => {
+      const { rail } = window.__debug, step = rail.update.bind(rail);
+      const trains = rail.group.children.filter(g => g.isGroup && g.children.length >= 2 && g.children.every(c => c.isGroup && c.children.length > 3));
+      rail.update = () => {};
+      for (let t = 0; t < 4000; t++) {
+        step(0.1);
+        if (trains.some(g => g.children.some(c => Math.hypot(c.position.x - x, c.position.z - z) < r))) return true;
+      }
+      return false;
+    }, [(lon - o.lon) * 111320 * Math.cos(o.lat * Math.PI / 180), -(lat - o.lat) * 110950, r]);
+    if (!came) console.error(`${shot.name}: 列車が来ませんでした`);
+    // nohud が無い頃の版でも、画面の上の表示を消す
+    await page.addStyleTag({ content: 'body > *:not(canvas):not(:has(canvas)), #hud, #hud *, #overlay, #touch { visibility: hidden !important; }' });
+  }
   await page.waitForTimeout(2500);
   const png = path.join(outDir, `${shot.name}.png`);
   await page.screenshot({ path: png, timeout: 300000 });

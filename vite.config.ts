@@ -12,6 +12,7 @@ const PAGES = [
   'index.html',
   ...['hiroshima', 'fukuyama', 'kure', 'miyoshi', 'matsue'].map(city => `courses/${city}/index.html`),
   'making/water/index.html',
+  'making/crossing/index.html',
   'about/index.html',
   'privacy/index.html',
 ];

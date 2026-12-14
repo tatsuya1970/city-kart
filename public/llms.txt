@@ -29,6 +29,7 @@
 - [三次グランプリ コースガイド](https://citykart.jp/courses/miyoshi/): 見どころ9か所の写真とゲーム画面、急カーブ12か所の位置、もののけの出る場所とよけ方、盆地の川と橋の作り方
 - [松江グランプリ コースガイド](https://citykart.jp/courses/matsue/): 見どころ9か所の写真とゲーム画面、急カーブ20か所の位置、浜乃木の踏切の渡り方、松江城天守（LOD3）と宍道湖の作り方
 - [制作記: 5つの街に水を張る](https://citykart.jp/making/water/): PLATEAU の地形データから海と川を見分ける方法。広島・松江・福山・呉・三次で決め方がどう変わったかを、失敗例の地図とともに説明
+- [制作記: 無いはずの踏切](https://citykart.jp/making/crossing/): 線路のデータに高さが無いためにできた、実際には無い4つの踏切と、その直し方。5つの街で線路とコースが交わる所を、実際の地図と照らし合わせた一覧つき
 - [運営者とサイトについて](https://citykart.jp/about/): 運営者 Takemura TechLab の紹介、更新の記録、お問い合わせ先
 - [Project PLATEAU](https://www.mlit.go.jp/plateau/): 3D都市モデルの出どころ（国土交通省）
 - [GitHub](https://github.com/tatsuya1970): ソースコード（hiroshima-kart / fukuyama-kart / kure-kart / miyoshi-kart / matsue-kart / city-kart）

@@ -122,6 +122,7 @@ table.spec { max-width: 42em; }
 .map-key .sw { flex: none; width: 22px; height: 14px; border-radius: 3px; }
 .map-key .water { background: #2f8fd6; }
 .map-key .wrong { background: #e5702a; }
+.map-key .rail { height: 4px; background: #2f8fd6; }
 .map-key .course { height: 4px; background: #eef1f4; }
 
 .history { padding: 0; list-style: none; }

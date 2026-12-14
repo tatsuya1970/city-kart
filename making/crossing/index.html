@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <!-- PART:head -->
+  <title>無いはずの踏切 — 線路と道を、実際の街のとおりに交わらせる | シティカート制作記</title>
+  <meta name="description" content="実在の街を走るカートレース「シティカート」の制作記。線路のデータには高さが入っていないため、実際には無い踏切がゲームの中に4つできました。地面を走っていた福山の在来線、橋を突き抜けた呉の電車、地図に無い松江の踏切、数百mずれていた広島の線路を、断面図とゲーム画面で紹介します。" />
+  <link rel="canonical" href="https://citykart.jp/making/crossing/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="City Kart" />
+  <meta property="og:title" content="無いはずの踏切 — 線路と道を、実際の街のとおりに交わらせる" />
+  <meta property="og:description" content="実際には無い踏切が、ゲームの中に4つできました。地面を走る在来線、橋を突き抜ける電車、地図に無い踏切。シティカートの制作記。" />
+  <meta property="og:url" content="https://citykart.jp/making/crossing/" />
+  <meta property="og:image" content="https://citykart.jp/images/making/crossing/kure-before-game.jpg" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "無いはずの踏切 — 線路と道を、実際の街のとおりに交わらせる",
+        "image": "https://citykart.jp/images/making/crossing/kure-before-game.jpg",
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "inLanguage": "ja",
+        "mainEntityOfPage": "https://citykart.jp/making/crossing/",
+        "author": { "@type": "Organization", "name": "Takemura TechLab", "url": "https://citykart.jp/about/" },
+        "publisher": { "@type": "Organization", "name": "Takemura TechLab", "url": "https://citykart.jp/about/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "シティカート", "item": "https://citykart.jp/" },
+          { "@type": "ListItem", "position": 2, "name": "制作記: 無いはずの踏切", "item": "https://citykart.jp/making/crossing/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- PART:header -->
+  <main class="wrap">
+    <p class="crumbs"><a href="/">シティカート</a> › 制作記</p>
+    <h1>無いはずの踏切</h1>
+    <p class="lead">
+      シティカートのコースは、広島・福山・呉・松江の4つの街で、JRの線路と交わります。線路が上を通る所もあれば、道が橋で越える所もあります。
+      ところが、線路のデータには高さが入っていません。最初に作った広島では、線路の位置もずれていました。そのせいで、実際には無い踏切が、ゲームの中に4つできました。
+      福山の2つはすぐに直しました。残りの2つは、この記事のために実際の地図と照らし合わせて見つかったものです。広島の1つは直し、松江の1つはゲームに残しています。
+    </p>
+
+    <figure class="wide">
+      <div class="pair">
+        <figure><img src="/images/making/crossing/fukuyama-before-game.jpg" alt="直す前の福山。在来線の電車が路面の高さで道を横切り、カートの列をふさいでいる" width="800" height="450" /><figcaption>直す前の福山グランプリ。在来線が道を横切る</figcaption></figure>
+        <figure><img src="/images/making/crossing/fukuyama-after-game.jpg" alt="今の福山。同じ場所で、在来線が高架の上を走り、その下を道が通る" width="800" height="450" /><figcaption>今の福山グランプリ。在来線も高架の上を走る</figcaption></figure>
+      </div>
+      <figcaption>2.04km地点を、同じ位置から撮ったゲーム画面（撮影用の視点）。この記事の「直す前」の画面は、当時の版を動かして撮りました。</figcaption>
+    </figure>
+
+    <h2 id="why">線路のデータに無いもの</h2>
+    <p>
+      ゲームの線路は、OpenStreetMap の線路の線に沿って敷いています（最初に作った広島だけは、初めは違いました。<a href="#hiroshima">あとの章</a>に書きます）。
+      線から分かるのは場所だけで、高さの数字はありません。手がかりは、高架や鉄橋の区間に付いている「ここは橋」「下から何段目」という印です。
+    </p>
+    <p>
+      この印を読まずに敷くと、線路は地面を走り、道と交わる所はどこも踏切になります。
+    </p>
+    <p>
+      図の色の意味は、どれも同じです。
+    </p>
+    <ul class="map-key">
+      <li><span class="sw rail"></span>実際のとおりの線路と電車</li>
+      <li><span class="sw wrong"></span>間違えた所</li>
+      <li><span class="sw course"></span>道とコース</li>
+    </ul>
+
+    <h2 id="fukuyama">福山: 地面を走っていた在来線</h2>
+    <p>
+      福山グランプリの最初の版では、新幹線だけを高架にして、山陽本線は端から端まで地面に敷いていました。
+      その結果、入船町の先の2.04km地点と、福山城の先の4.33km地点が踏切になりました。実際の福山駅のまわりは二段の高架で、下を在来線、上を新幹線が走っています。
+    </p>
+    <div class="pair maps">
+      <figure><img src="/images/making/crossing/castle-before-game.jpg" alt="直す前の4.33km地点。カーブの出口を在来線の電車がふさいでいる" width="800" height="450" loading="lazy" /><figcaption>直す前の4.33km地点。カーブの先を電車がふさぐ</figcaption></figure>
+      <figure><img src="/images/making/crossing/castle-after-game.jpg" alt="今の4.33km地点。在来線と新幹線が二段の高架になり、道はその下を抜ける" width="800" height="450" loading="lazy" /><figcaption>今の4.33km地点。道は二段の高架の下を抜ける</figcaption></figure>
+    </div>
+    <p>
+      在来線を持ち上げるだけでは済みませんでした。福山では2本の線路がほとんど重なっていて、水平に1mしか離れていない区間が長く続きます。
+      在来線を高さ7mに上げると、パンタグラフの先は12.4mになります。高さ9mの高架を走る新幹線と、ぶつかってしまいます。
+    </p>
+    <p>
+      そこで、新幹線も15.5mまで上げました。桁の底は13.7mなので、在来線のパンタグラフの上に1.3mの空きができます。
+    </p>
+    <figure class="wide shot">
+      <img src="/images/making/crossing/fukuyama-section.svg" alt="福山の2.04km地点の断面図。直す前は、道路の上に在来線、高さ9.0mに新幹線。今は、高さ7.0mに在来線、15.5mに新幹線" width="800" height="500" loading="lazy" />
+      <figcaption>2.04km地点を、線路の向きに見た断面。数字は地面から線路までの高さ</figcaption>
+    </figure>
+    <p>
+      高架にする区間は、OpenStreetMap の「橋」の印から決めています。印が途切れる東の外れでは、在来線は250m、新幹線は300mかけて地面へ下ります。
+    </p>
+
+    <h2 id="kure">呉: 橋を突き抜ける電車</h2>
+    <p>
+      呉では、道のほうが上です。三条通り（国道31号）は、1.42km地点でJR呉線を橋で越えます。
+      地形のデータに橋は入っていないので、道を7m持ち上げて橋を作りました。すると、電車が通るたびに、橋の路面から屋根が出てきました。
+    </p>
+    <div class="pair maps">
+      <figure><img src="/images/making/crossing/kure-before-game.jpg" alt="直す前の三条通り。電車が橋の桁を突き抜け、路面から灰色の屋根とパンタグラフが出ている" width="800" height="450" loading="lazy" /><figcaption>直す前の三条通り。電車の屋根が路面から出ている</figcaption></figure>
+      <figure><img src="/images/making/crossing/kure-after-game.jpg" alt="今の三条通り。電車は橋の下を通っている" width="800" height="450" loading="lazy" /><figcaption>今の三条通り。電車は橋の下を通る</figcaption></figure>
+    </div>
+    <p>
+      原因は2つありました。
+    </p>
+    <ul>
+      <li><strong>橋が低い:</strong> 橋の桁の下は、地面から5.45mしかありませんでした。電車は、パンタグラフの先まで約6.2mあります。</li>
+      <li><strong>線路が持ち上がる:</strong> 先に作った松江には踏切があり、線路がコースに重なる所では、線路を路面の高さに合わせるようにしていました。踏切に段差を作らないためです。呉でも同じ処理が動き、橋の上の路面に合わせようとして、線路が2.6mせり上がっていました。</li>
+    </ul>
+    <figure class="wide shot">
+      <img src="/images/making/crossing/kure-section.svg" alt="呉の三条通りの断面図。直す前は線路が盛り上がり、電車が通る高さと橋が重なっている。今は線路が平らになり、橋はその上にある" width="800" height="600" loading="lazy" />
+      <figcaption>線路に沿って見た断面。高さの違いが分かるように、縦を横の3倍に伸ばしています。オレンジが、電車と橋のぶつかる所</figcaption>
+    </figure>
+    <p>
+      そこで、橋を10mまで上げました。急な坂にならないように、上りと下りは150mずつから200mずつに延ばしています。
+      線路を路面に合わせる処理は、橋と、掘り下げた道では働かないようにしました。今はパンタグラフと桁の間が2m以上空いています。
+    </p>
+    <p>
+      呉のコースは、このあと線路の下を2回くぐります。2.86km地点の呉港線は、道を3m掘り下げて通しました。実際の道も線路の下を掘り下げて通っていて、高さ制限は2.6mです。
+      5.04km地点のめがね橋は、線路が高さ6mの橋で道を越えます。
+    </p>
+
+    <h2 id="matsue">松江: 地図に無い踏切</h2>
+    <p>
+      その松江の踏切は、7.73km地点の浜乃木にあります。5つの街で、JRの列車とぶつかる恐れがあるのは、ここだけです。
+    </p>
+    <figure class="wide shot"><img src="/images/making/crossing/matsue-now-game.jpg" alt="松江グランプリの浜乃木の踏切。S字のカーブの途中を、赤と白の気動車が横切っている" width="800" height="450" loading="lazy" /><figcaption>松江グランプリの踏切（撮影用の視点）。カーブの途中を気動車が横切る</figcaption></figure>
+    <p>
+      松江のコースは、OpenStreetMap の道をつないで引きました。ところが浜乃木では、線路の西の道も東の県道24号も線路に沿って続くだけで、間をつなぐ道がありません。
+      作ったときの説明書きには、浜乃木の踏切は地図の道がつながっていないので手でつないだ、とあります。
+    </p>
+    <figure class="wide shot">
+      <img src="/images/making/crossing/matsue-map.svg" alt="浜乃木の地図。灰色の道は線路の両側に沿って続き、線路を渡る道は無い。白いコースだけが線路を渡っている" width="800" height="600" loading="lazy" />
+      <figcaption>浜乃木の道（灰色）とコース（白）。線路を渡っているのは、コースだけ</figcaption>
+    </figure>
+    <p>
+      この記事のために<a href="https://maps.gsi.go.jp/#18/35.45391/133.05131/&amp;base=ort&amp;ls=ort" target="_blank" rel="noopener">国土地理院の航空写真</a>で確かめると、そこに踏切はありませんでした。道がつながっていないのは、地図の抜けではなかったのです。
+      地図データにある一番近い踏切は、600mほど南です。
+    </p>
+    <p>
+      ゲームの踏切は、今もこの場所にあります。実際の浜乃木では、ここで線路を渡ることはできません。ゲームでの渡り方は、<a href="/courses/matsue/#crossing">松江グランプリのコースガイド</a>で紹介しています。
+    </p>
+
+    <h2 id="hiroshima">広島: ずれていた線路</h2>
+    <p>
+      最後の1つは、広島にありました。白島の手前の5.49km地点で、山陽本線が路面の1.3m上を横切っていました。実際には、ここに線路はありません。
+      列車も通りましたが、広島でぶつかる判定があるのは路面電車だけなので、カートは列車をすり抜けていました。
+    </p>
+    <div class="pair maps">
+      <figure><img src="/images/making/crossing/hakushima-before-game.jpg" alt="直す前の広島グランプリの5.49km地点。線路が道を横切り、JRの列車が路面のすぐ上を走っている。奥に新幹線の高架が見える" width="800" height="450" loading="lazy" /><figcaption>直す前の5.49km地点。奥の高架は新幹線</figcaption></figure>
+      <figure><img src="/images/making/crossing/hakushima-after-game.jpg" alt="今の広島グランプリの5.49km地点。線路も高架も無く、道だけが続いている" width="800" height="450" loading="lazy" /><figcaption>今の5.49km地点。線路は通らない</figcaption></figure>
+    </div>
+    <p>
+      最初に作った広島では、線路に OpenStreetMap を使っていませんでした。山陽本線は、駅と線路の途中の位置を12か所、手で入れて、なめらかにつないだだけの線でした。
+      実際の線路と重ねると、大きくずれていました。広島駅を出ると南へ離れていき、ずれは真ん中の値で約400m、一番大きい所で590mありました。山陽新幹線も、真ん中の値で約280mずれていました。
+    </p>
+    <figure class="wide shot">
+      <img src="/images/making/crossing/hiroshima-map.svg" alt="広島のコースと山陽本線の地図。直す前の線路は実際の線路より南を通り、コースと別の場所で交わっている" width="800" height="521" loading="lazy" />
+      <figcaption>広島グランプリのコース（白）と山陽本線。オレンジが直す前のゲームの線路、青が実際の線路</figcaption>
+    </figure>
+    <p>
+      実際に山陽本線と交わるのは、もっと先の、二葉の里に入る6.4km地点です。新幹線もすぐ隣を通っていて、どちらも橋で道の上を越えます。
+      直す前のゲームでは、その場所に線路がありませんでした。
+    </p>
+    <p>
+      そこで、山陽本線と新幹線を、OpenStreetMap の線路の位置に敷き直しました。今のずれは、一番大きい所で5mです。
+    </p>
+    <div class="pair maps">
+      <figure><img src="/images/making/crossing/futaba-before-game.jpg" alt="直す前の広島グランプリの6.4km地点。道の上には何も無い" width="800" height="450" loading="lazy" /><figcaption>直す前の6.4km地点。線路がどこにも無い</figcaption></figure>
+      <figure><img src="/images/making/crossing/futaba-after-game.jpg" alt="今の広島グランプリの6.4km地点。手前で新幹線の高架が、その先で山陽本線の列車が道の上を越えている" width="800" height="450" loading="lazy" /><figcaption>今の6.4km地点。手前が新幹線の高架、奥が山陽本線の列車</figcaption></figure>
+    </div>
+    <p>
+      高さの数字は無いので、次の条件をすべて満たす、一番低い線を計算しました。
+    </p>
+    <ul>
+      <li><strong>地面:</strong> 線路は地面より上を通る。</li>
+      <li><strong>橋:</strong> OpenStreetMap に「橋」の印がある所は、下の地面から5m上げる。</li>
+      <li><strong>坂:</strong> 山陽本線は、1km進んで11m上がるくらいの坂までにする。</li>
+      <li><strong>新幹線:</strong> 街の地面から11.5m上げ、山陽本線と重なる所では、列車のパンタグラフより上を通す。</li>
+    </ul>
+    <p>
+      6.4km地点の橋の上で、山陽本線は標高8.4mになりました。橋のすぐ東には、線路の盛土が地形のデータに残っています。その高さは標高8.1mで、計算した線路とほぼ同じです。
+    </p>
+
+    <h2 id="summary">4つの街の、線路と道</h2>
+    <p>
+      線路とコースが交わる所をすべて数え、OpenStreetMap の線路や「橋」の印と照らし合わせた結果です。広島の道の上を走る路面電車は除いています。
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>街</th><th>地点</th><th>線路</th><th>実際</th><th>ゲーム</th></tr></thead>
+        <tbody>
+          <tr><th>広島</th><td>0km</td><td>広島駅の在来線</td><td>道が無い</td><td>駅の2階を抜けるデッキで、線路の上を越える</td></tr>
+          <tr><th></th><td>5.49km</td><td>山陽本線・新幹線</td><td>交わらない</td><td>交わらない（直す前は、山陽本線が路面のすぐ上）</td></tr>
+          <tr><th></th><td>6.4km</td><td>山陽本線・新幹線</td><td>線路が上</td><td>線路が上（直す前は線路が無い）</td></tr>
+          <tr><th></th><td>7.21km</td><td>山陽新幹線</td><td>線路が上</td><td>線路が上</td></tr>
+          <tr><th>福山</th><td>2.04km</td><td>山陽本線・新幹線</td><td>線路が上</td><td>線路が上（直す前は踏切）</td></tr>
+          <tr><th></th><td>4.33km</td><td>山陽本線・新幹線</td><td>線路が上</td><td>線路が上（直す前は踏切）</td></tr>
+          <tr><th>呉</th><td>1.42km</td><td>呉線</td><td>道が上</td><td>道が上（直す前は電車が橋に当たる）</td></tr>
+          <tr><th></th><td>2.86km</td><td>呉線</td><td>線路が上</td><td>線路が上</td></tr>
+          <tr><th></th><td>5.04km</td><td>呉線</td><td>線路が上</td><td>線路が上</td></tr>
+          <tr><th>松江</th><td>7.73km</td><td>山陰本線</td><td>道が線路を渡らない</td><td>踏切</td></tr>
+          <tr><th></th><td>8.88km</td><td>山陰本線</td><td>線路が上</td><td>線路が上</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      三次のコースは、線路と交わりません。JR芸備線とは、一番近い所でも70mあまり離れています。
+    </p>
+    <p>
+      コースに選んだ道には、JRの踏切が1つもありませんでした。線路と道は、どこも高架か橋か、掘り下げた道で分かれています。
+      ただ、本物の踏切が、コースのすぐ横に1つありました。呉の2.86km地点で、掘り下げた道から8mほどの所を地上の道が通り、境川踏切で線路を渡っています。こちらは、ゲームに入っていません。
+    </p>
+
+    <h2 id="credits">データの出典</h2>
+    <p>
+      線路、道路、踏切の位置: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>（ODbL）。
+      ゲーム画面の街: <a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国土交通省「3D都市モデル（Project PLATEAU）」</a>の広島市（2024年度）・福山市（2020年度）・呉市（2020年度）・松江市（2024年度）を加工して作成（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）。
+    </p>
+    <p>
+      図の高さと位置は、ゲームを動かして読み取った値です。高架や橋の高さはゲームに合わせて決めたもので、実物の寸法ではありません。
+    </p>
+
+    <h2 id="others">ほかの制作記とコースガイド</h2>
+    <p><a href="/making/water/">制作記: 5つの街に水を張る</a></p>
+    <p><a href="/courses/hiroshima/">広島グランプリ</a> / <a href="/courses/fukuyama/">福山グランプリ</a> / <a href="/courses/kure/">呉グランプリ</a> / <a href="/courses/miyoshi/">三次グランプリ</a> / <a href="/courses/matsue/">松江グランプリ</a></p>
+    <p><a class="btn" href="/#courses">走る街を選ぶ</a></p>
+    <p class="small">公開: 2026年12月14日 / 内容の誤りに気づかれたら、<a href="__CONTACT_URL__" target="_blank" rel="noopener">お問い合わせ</a>からお知らせください。</p>
+  </main>
+  <!-- PART:footer -->
+</body>
+</html>
